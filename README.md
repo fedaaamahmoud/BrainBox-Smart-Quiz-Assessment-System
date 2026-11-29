@@ -284,6 +284,8 @@ Designed and developed the backend functionality, API endpoints, authentication 
 
 ---
 
-<p align="center">
-  <strong>BrainBox — Turn Knowledge Into Progress. 🧠</strong>
-</p>
+<div align="center">
+
+**BrainBox — Turn Knowledge Into Progress. 🧠**
+
+</div>
