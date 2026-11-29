@@ -1,58 +1,289 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🧠 BrainBox
+### Smart Quiz & Assessment System
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  **Learn. Test. Track. Improve.**
 </p>
 
-## About Laravel
+<p align="center">
+  A modern quiz and assessment platform designed to simplify exam management, evaluate student performance, and deliver a seamless testing experience.
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  <a href="https://github.com/fedaaamahmoud/BrainBox-Smart-Quiz-Assessment-System">
+    <img src="https://img.shields.io/badge/GitHub-Repository-black?logo=github" />
+  </a>
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" />
+  <img src="https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white" />
+  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/API-RESTful-6DB33F" />
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ About BrainBox
 
-## Learning Laravel
+**BrainBox** is a web-based quiz and assessment system built to make online testing more organized, interactive, and efficient.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The platform provides dedicated experiences for both administrators and students. Administrators can create and manage quizzes, organize questions, and monitor platform activity, while students can take timed assessments, submit answers, and track their performance through detailed results and attempt history.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+More than just a quiz application, BrainBox focuses on making the entire assessment process structured, secure, and easy to manage.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## 🚀 Key Features
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 🔐 Authentication & Authorization
+- User registration and login.
+- Secure authentication using Laravel Sanctum.
+- Role-based access control.
+- Separate permissions for Admins and Students.
+- Protected API endpoints.
 
-```bash
-composer require laravel/boost --dev
+### 👨‍💻 Admin Dashboard
+- Overview of platform statistics.
+- Manage quizzes and their configurations.
+- Create, update, view, and delete quizzes.
+- Manage questions and answer options.
+- Control quiz publication status.
+- Configure exam duration and maximum attempts.
+- Set passing percentages and question shuffling.
 
-php artisan boost:install
+### 🎓 Student Dashboard
+- View available published quizzes.
+- Start and participate in assessments.
+- Take timed quizzes.
+- Save answers during an attempt.
+- Submit assessments and receive automatically calculated results.
+- View previous attempts and performance history.
+
+### 📝 Quiz & Question Management
+- Support for multiple question formats:
+  - Multiple Choice Questions (MCQ).
+  - True / False.
+  - Multiple Select.
+- Configurable question points and positions.
+- Correct answer validation.
+- Automatic answer evaluation.
+- Question order randomization.
+
+### ⏱️ Assessment Management
+- Timed quiz attempts.
+- Attempt limits.
+- Automatic scoring.
+- Pass/fail evaluation.
+- Automatic expiration of overdue attempts.
+- Secure attempt ownership and access validation.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| PHP 8.4 | Backend Programming |
+| Laravel 13 | Backend Framework |
+| MySQL | Database |
+| Laravel Sanctum | API Authentication |
+| RESTful API | Application Communication |
+| Swagger UI | Interactive API Documentation |
+| HTML5 | Frontend Structure |
+| CSS3 | Styling |
+| JavaScript | Frontend Interactivity |
+| Bootstrap | Responsive UI |
+| Blade | Laravel Templating |
+| Postman | API Testing |
+
+---
+
+## 🏗️ System Architecture
+
+BrainBox follows an API-driven architecture where Laravel handles the core business logic, authentication, validation, database operations, and assessment processing.
+
+The frontend communicates with the backend through RESTful API endpoints.
+
+```text
+                 BrainBox
+                    |
+          ---------------------
+          |                   |
+      Admin Panel        Student Panel
+          |                   |
+          -------- API --------
+                    |
+             Laravel Backend
+                    |
+          ---------------------
+          |         |         |
+      Auth       Quiz      Attempt
+      Module   Management  Management
+          |         |         |
+          ---------------------
+                    |
+                MySQL DB
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 🔄 How It Works
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Authentication:** Users log in and access features based on their roles.
+2. **Quiz Creation:** Admins create quizzes and configure their settings.
+3. **Question Management:** Admins add questions, answer options, points, and correct answers.
+4. **Assessment:** Students select an available quiz and start a timed attempt.
+5. **Answer Submission:** Students save their answers and submit the attempt.
+6. **Evaluation:** The system automatically calculates scores and determines whether the student passed.
+7. **Performance Tracking:** Students can review their results and previous attempts.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🔒 Security & Validation
 
-## Security Vulnerabilities
+Security is an essential part of BrainBox's backend implementation.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Sanctum token-based authentication.
+- Role-based authorization.
+- Request validation.
+- Protected administrative operations.
+- Students can only access their own attempts.
+- Correct answers are protected from unauthorized student access.
+- Attempt status and submission rules are enforced.
+- Automated tests cover important security and business logic scenarios.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🧪 Testing
+
+The project includes automated tests covering:
+
+- Authentication and authorization.
+- Quiz management.
+- Question management.
+- Attempt creation and submission.
+- Automatic scoring.
+- Dashboard statistics.
+- Service-layer security.
+
+**Latest test results:**
+
+- 42 Tests Passed
+- 137 Assertions
+- 0 Failures
+
+Run the test suite using:
+
+```bash
+php artisan test
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/fedaaamahmoud/BrainBox-Smart-Quiz-Assessment-System.git
+cd BrainBox-Smart-Quiz-Assessment-System
+```
+
+### 2. Install Dependencies
+
+```bash
+composer install
+```
+
+### 3. Configure Environment
+
+```bash
+cp .env.example .env
+```
+
+### 4. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Run Migrations
+
+```bash
+php artisan migrate
+```
+
+### 6. Start the Development Server
+
+```bash
+php artisan serve
+```
+
+Open the application at:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## 📡 API Overview
+
+BrainBox provides RESTful API endpoints organized around the main application modules.
+
+| Module | Main Operations |
+|---|---|
+| Authentication | Register, Login, Logout, Current User |
+| Dashboards | Admin Dashboard, Student Dashboard |
+| Quizzes | List, Create, View, Update, Delete |
+| Questions | List, Create, View, Update, Delete |
+| Attempts | Start, View, Save Answers, Submit |
+| Student History | View Previous Attempts |
+
+All protected endpoints require a valid Sanctum Bearer Token.
+
+### API Documentation – Swagger UI
+
+BrainBox integrates Swagger UI to provide interactive RESTful API documentation.
+
+It allows developers to:
+- Explore available API endpoints.
+- Review request parameters and response structures.
+- Test API requests directly from the browser.
+- Authorize protected endpoints using Sanctum Bearer Tokens.
+
+**Access Swagger UI locally:**
+
+http://127.0.0.1:8000/api/documentation
+
+**Generate API Documentation:**
+
+```bash
+php artisan l5-swagger:generate
+
+---
+
+## 🎯 Project Goals
+
+BrainBox was developed to demonstrate practical backend engineering skills through a complete assessment platform, with particular attention to:
+
+- RESTful API design.
+- Authentication and role-based access control.
+- Database relationships and data management.
+- Business logic and automatic evaluation.
+- Secure assessment workflows.
+- Automated testing.
+- Frontend and backend integration.
+- API documentation.
+
+---
+
+## 👩‍💻 Developer
+
+**Backend Development & System Integration**
+
+Designed and developed the backend functionality, API endpoints, authentication and authorization mechanisms, quiz and question management, assessment workflow, automatic scoring, and testing.
+
+---
+
+<p align="center">
+  **BrainBox — Turn Knowledge Into Progress.** 🧠
+</p>
