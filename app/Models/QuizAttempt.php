@@ -23,11 +23,13 @@ class QuizAttempt extends Model
         'total_points',
         'percentage',
         'is_passed',
+        'question_order',
     ];
 
     protected function casts(): array
     {
         return [
+            'question_order' => 'array',
             'started_at' => 'datetime',
             'expires_at' => 'datetime',
             'submitted_at' => 'datetime',

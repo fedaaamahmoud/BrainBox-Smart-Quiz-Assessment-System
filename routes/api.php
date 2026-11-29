@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\QuizController;
 use App\Http\Controllers\Api\QuestionController;
+use App\Http\Controllers\Api\AttemptController;
+use App\Http\Controllers\Api\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -49,12 +51,8 @@ Route::middleware('auth:sanctum')->group(function () {
         ->name('admin.')
         ->group(function () {
 
-            Route::get('/dashboard', function () {
-                return response()->json([
-                    'message' => 'Welcome to Admin Dashboard.',
-                ]);
-            })->name('dashboard');
-
+            Route::get('/dashboard', [DashboardController::class, 'admin'])
+            ->name('dashboard');
         });
 
     /*
@@ -68,11 +66,8 @@ Route::middleware('auth:sanctum')->group(function () {
         ->name('student.')
         ->group(function () {
 
-            Route::get('/dashboard', function () {
-                return response()->json([
-                    'message' => 'Welcome to Student Dashboard.',
-                ]);
-            })->name('dashboard');
+            Route::get('/dashboard', [DashboardController::class, 'student'])
+                ->name('dashboard');
 
         });
 
@@ -140,6 +135,49 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/{question}', [QuestionController::class, 'destroy'])
             ->name('destroy');
     });
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Quiz Attempt Routes
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware('role:student')->group(function () {
+
+        // Start a quiz attempt.
+        Route::post(
+            '/quizzes/{quiz}/attempts',
+            [AttemptController::class, 'start']
+        )->name('quizzes.attempts.start');
+
+        // Get a specific attempt.
+        Route::get(
+            '/attempts/{attempt}',
+            [AttemptController::class, 'show']
+        )->name('attempts.show');
+
+        // Save or update an answer.
+        Route::put(
+            '/attempts/{attempt}/answers/{question}',
+            [AttemptController::class, 'saveAnswer']
+        )->name('attempts.answers.save');
+
+        // Student attempt history.
+        Route::get(
+            '/student/attempts',
+            [AttemptController::class, 'history']
+        )->name('student.attempts.history');
+
+
+        Route::post(
+           '/attempts/{attempt}/submit',
+           [AttemptController::class, 'submit']
+        )->name('attempts.submit');
+
+    });
+
 
 });
 

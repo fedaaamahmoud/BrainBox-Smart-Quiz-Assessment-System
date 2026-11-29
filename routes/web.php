@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'brainbox')->name('home');
+
+Route::view('/{any}', 'brainbox')
+    ->where('any', '^(?!api).*$');
